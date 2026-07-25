@@ -1,0 +1,83 @@
+========================================================================
+HOW TO CUSTOMIZE YOUR BEST FRIEND'S BIRTHDAY SURPRISE WEBSITE 💜
+========================================================================
+
+You can easily customize the text, images, music, and video to make it
+deeply personal. Here is how:
+
+1. WISH LETTER (To change the text of the handwritten letter):
+   - Open 'script.js'
+   - Go to line 570, locate the 'letterText' variable:
+     const letterText = `Dear Bestie, ...`;
+   - Modify the text inside the backticks to whatever you want to write!
+     (Note: keep the spacing and line breaks as they will type out exactly
+     how you format them.)
+
+2. MUSIC (To play a real song instead of the custom synthesized lullaby):
+   - Copy your music file (in MP3 format) and rename it to 'music.mp3'.
+   - Save it into this 'assets/' folder: 'assets/music.mp3'.
+   - Open 'script.js' and modify the start of the music logic (or if you want,
+     you can use standard HTML audio element pointing to 'assets/music.mp3').
+     *Tip: If you drop a 'music.mp3' file in the assets folder, you can replace
+     the Web Audio Synth by modifying the `startMusic()` function in `script.js`
+     to use an Audio object:*
+     
+     Change:
+     ```javascript
+     function startMusic() {
+       if (state.musicPlaying) return;
+       if (state.audioCtx && state.audioCtx.state === 'suspended') {
+         state.audioCtx.resume();
+       } else {
+         initAmbientSynth();
+       }
+       state.musicPlaying = true;
+       ...
+     }
+     ```
+     To:
+     ```javascript
+     const bgMusic = new Audio('assets/music.mp3');
+     bgMusic.loop = true;
+     function startMusic() {
+       if (state.musicPlaying) return;
+       bgMusic.play().catch(e => console.log("Music play blocked: " + e));
+       state.musicPlaying = true;
+       ...
+     }
+     function stopMusic() {
+       if (!state.musicPlaying) return;
+       bgMusic.pause();
+       state.musicPlaying = false;
+       ...
+     }
+     ```
+
+3. TIMELINE IMAGES (To swap the cartoon SVGs with real photos):
+   - Save your photos in this 'assets/' folder as 'memory1.jpg', 'memory2.jpg', and 'memory3.jpg'.
+   - Open 'index.html'.
+   - Find the `<div class="polaroid-placeholder ...">` blocks (lines 142, 160, 178).
+   - Replace the entire `<svg>` inside them with image tags:
+     `<img src="assets/memory1.jpg" class="polaroid-img" alt="School Days">`
+   - Open 'style.css' and add standard styling for the image:
+     ```css
+     .polaroid-img {
+       width: 100%;
+       height: 100%;
+       object-fit: cover;
+     }
+     ```
+
+4. MAIN POLAROID PHOTO (The glowing photo next to the handwritten letter):
+   - Save your best friend's photo or a photo of you two as 'main-photo.jpg' inside this 'assets/' folder.
+   - Open 'index.html' and search for `<div class="polaroid-placeholder main-photo-bg" id="main-photo-placeholder">` (line 200).
+   - Replace the `<svg>` inside it with:
+     `<img src="assets/main-photo.jpg" class="polaroid-img" alt="Happy Birthday!">`
+
+5. SURPRISE VIDEO (The exit surprise funny video):
+   - Save your funny video (in MP4 format) as 'surprise.mp4' in this 'assets/' folder.
+   - The website will automatically detect it and play it instead of the retro dancing heart animation!
+
+========================================================================
+Share the love and have a wonderful birthday celebration! 💜🎉
+========================================================================

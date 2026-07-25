@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Surprise for You 💜</title>
+  
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Background Particle Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Music controls -->
+  <div class="audio-controls">
+    <button id="music-toggle" class="glass-btn icon-btn" title="Toggle Music">
+      <svg id="music-on-icon" viewBox="0 0 24 24" width="24" height="24">
+        <path fill="currentColor" d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h6V3h-8z"/>
+      </svg>
+      <svg id="music-off-icon" viewBox="0 0 24 24" width="24" height="24" class="hidden">
+        <path fill="currentColor" d="M4.27 3L3 4.27l9 9v.28c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4v-1.73L19.73 21 21 19.73 4.27 3zM14 7h4V3h-6v5.18l2 2V7z"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Application Container -->
+  <main class="app-container">
+
+    <!-- 1. OPENING SCREEN -->
+    <section id="sec-opening" class="active">
+      <div class="card glass-panel fade-in">
+        <div class="heart-pulse-container">
+          <span class="heart-pulse-emoji">💜</span>
+        </div>
+        <h1 class="gradient-text">Hey 👀</h1>
+        <p class="subtitle">I made something special for you 💜</p>
+        <p class="question">Wanna see this gift? 🎁</p>
+        <div class="button-group relative-container">
+          <button id="btn-open-yes" class="glass-btn btn-primary">YES 💜</button>
+          <button id="btn-open-no" class="glass-btn btn-secondary">NO 😌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BIRTHDAY CAKE SECTION -->
+    <section id="sec-cake" class="hidden">
+      <div class="card glass-panel">
+        <h2 class="section-title gradient-text">Your special cake is ready 💜</h2>
+        
+        <!-- Countdown overlay -->
+        <div id="cake-countdown" class="countdown-display hidden">3</div>
+
+        <!-- The Animated Cake -->
+        <div class="cake-container">
+          <div class="cake">
+            <div class="candle">
+              <div class="flame" id="candle-flame"></div>
+            </div>
+            <div class="top-layer"></div>
+            <div class="middle-layer"></div>
+            <div class="bottom-layer"></div>
+            <div class="plate"></div>
+          </div>
+        </div>
+
+        <div class="cake-instructions">
+          <p id="cake-status-text">Wait for the countdown... 🕯️</p>
+          <div class="mic-indicator hidden" id="mic-indicator">
+            <span class="pulse-dot"></span> Listening for blow...
+          </div>
+        </div>
+
+        <button id="btn-cake-continue" class="glass-btn btn-primary hidden">Make a wish ✨ & Continue</button>
+      </div>
+    </section>
+
+    <!-- 3. FRIENDSHIP QUIZ SECTION -->
+    <section id="sec-quiz" class="hidden">
+      <div class="card glass-panel quiz-card">
+        <div class="quiz-progress-bar"><div id="quiz-progress" class="progress-fill"></div></div>
+        <span class="quiz-badge">Question <span id="quiz-current-num">1</span>/5</span>
+        
+        <!-- Quiz slides -->
+        <div class="quiz-slides">
+          <!-- Question 1 -->
+          <div class="quiz-slide active-slide" data-q="1">
+            <h3 class="quiz-question">I am your only best friend right??? 😌💜</h3>
+            <div class="button-group relative-container">
+              <button class="glass-btn btn-quiz btn-primary" data-answer="yes">YES 💜</button>
+              <button id="btn-quiz-no-1" class="glass-btn btn-quiz btn-secondary" data-answer="no">NO 😏</button>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="quiz-slide" data-q="2">
+            <h3 class="quiz-question">Do you like having me as your best friend? 👀💜</h3>
+            <div class="button-group">
+              <button class="glass-btn btn-quiz btn-primary" data-answer="yes">YES 💜</button>
+              <button class="glass-btn btn-quiz btn-primary" data-answer="obviously">Obviously 😂</button>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="quiz-slide" data-q="3">
+            <h3 class="quiz-question">Who is more annoying? 😂</h3>
+            <div class="button-group">
+              <button class="glass-btn btn-quiz btn-secondary" data-answer="me">Me 😌</button>
+              <button class="glass-btn btn-quiz btn-primary" data-answer="definitely-me">Definitely me 🤣</button>
+            </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="quiz-slide" data-q="4">
+            <h3 class="quiz-question">Who is more talkative? 😂💜</h3>
+            <div class="button-group">
+              <button class="glass-btn btn-quiz btn-primary" data-answer="you">You 😭</button>
+              <button class="glass-btn btn-quiz btn-secondary" data-answer="me">Me 🤐</button>
+            </div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="quiz-slide" data-q="5">
+            <h3 class="quiz-question">After all these years... will you still stay with me as my best friend? ❤️</h3>
+            <div class="button-group relative-container">
+              <button class="glass-btn btn-quiz btn-primary" data-answer="always">Always 💜</button>
+              <button id="btn-quiz-no-5" class="glass-btn btn-quiz btn-secondary" data-answer="no-chance">No chance 😏</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Calculating / Result view -->
+        <div id="quiz-calculating" class="quiz-result-view hidden">
+          <div class="loading-spinner"></div>
+          <p class="calculating-text">Calculating friendship level...</p>
+        </div>
+
+        <div id="quiz-result" class="quiz-result-view hidden">
+          <div class="sparkle-icon">✨💜✨</div>
+          <h3 class="result-title">Friendship Level:</h3>
+          <div class="result-score" id="result-score-text">0 / 100</div>
+          <p class="result-subtext">You're stuck with me forever! 😌💜</p>
+          <button id="btn-quiz-continue" class="glass-btn btn-primary">Proceed to journey 💜</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. MEMORY TIMELINE SECTION -->
+    <section id="sec-memory" class="hidden">
+      <div class="container timeline-container">
+        <h2 class="section-title gradient-text text-center">Our Journey 💜</h2>
+        <p class="timeline-intro">From school days to today... so many memories, laughs and moments ❤️</p>
+        
+        <div class="timeline">
+          <!-- Timeline Item 1 -->
+          <div class="timeline-item left-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-panel">
+              <div class="polaroid">
+                <div class="polaroid-placeholder">
+                  <img src="assets/school-days.jpg" class="polaroid-img" alt="First School Picture">
+                </div>
+                <div class="polaroid-caption">First Picture 🎒</div>
+              </div>
+              <p class="timeline-text">Our very first picture taken together in school! Who knew back then how important this friendship would become to us. 💜</p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2 -->
+          <div class="timeline-item right-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-panel">
+              <div class="polaroid">
+                <div class="polaroid-placeholder">
+                  <img src="assets/late-night.jpg" class="polaroid-img" alt="Our Farewell">
+                </div>
+                <div class="polaroid-caption">Our Farewell 🎓</div>
+              </div>
+              <p class="timeline-text">Dressed in black for our school farewell. The end of our school days, but just the beginning of us! 💜</p>
+            </div>
+          </div>
+
+          <!-- Timeline Item 3 -->
+          <div class="timeline-item left-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card glass-panel">
+              <div class="polaroid">
+                <div class="polaroid-placeholder">
+                  <img src="assets/thick-thin.jpg" class="polaroid-img" alt="Recent Pic">
+                </div>
+                <div class="polaroid-caption">Recent Times 📸</div>
+              </div>
+              <p class="timeline-text">From school uniforms to this recent picture, so much has changed, but you're still my favorite person in the world! ❤️</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-footer">
+          <button id="btn-memory-continue" class="glass-btn btn-primary">Open My Letter 💌</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MAIN BIRTHDAY WISH PAGE -->
+    <section id="sec-wish" class="hidden">
+      <div class="wish-layout">
+        <!-- Left Side: Polaroid style photo frame -->
+        <div class="wish-left">
+          <div class="polaroid-glow-container">
+            <div class="polaroid polaroid-main">
+              <div class="polaroid-placeholder main-photo-bg" id="main-photo-placeholder">
+                <img src="assets/thick-thin.jpg" class="polaroid-img" alt="Happy Birthday Monish!">
+              </div>
+              <div class="polaroid-caption main-caption">Our Friendship 💜</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Handwritten letter style card -->
+        <div class="wish-right">
+          <div class="letter-card glass-panel">
+            <div class="letter-paper">
+              <div class="letter-lines">
+                <div class="letter-body">
+                  <span id="typed-letter-content"></span><span class="cursor-blink">|</span>
+                </div>
+              </div>
+              <div class="wax-seal" id="wax-seal">💜</div>
+            </div>
+            <div class="letter-footer hidden" id="letter-footer">
+              <button id="btn-wish-exit" class="glass-btn btn-primary neon-pulse-btn">Exit 💜</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXIT SURPRISE -->
+    <section id="sec-exit" class="hidden">
+      <div class="card glass-panel exit-card">
+        <!-- Slide 1: Wait alert -->
+        <div id="exit-wait-view" class="fade-in">
+          <div class="funny-alert-icon">🤨😂</div>
+          <h2 class="gradient-text">Wait wait...</h2>
+          <p class="exit-message">You think you can just leave like that? 😏</p>
+          <p class="exit-message">One last surprise for you... 💜</p>
+          <button id="btn-play-surprise" class="glass-btn btn-primary">Show Me! 🍿</button>
+        </div>
+
+        <!-- Slide 2: Funny Video player -->
+        <div id="exit-video-view" class="hidden">
+          <h2 class="video-title gradient-text">Special Message For You 🤣</h2>
+          
+          <div class="video-wrapper">
+            <!-- Custom Canvas loop or HTML5 player -->
+            <canvas id="funny-video-placeholder" class="video-placeholder"></canvas>
+            <video id="surprise-video" class="hidden" controls>
+              <source src="assets/surprise.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          
+          <div class="video-controls-hint">
+            <p id="video-tip-text">Playing a funny meme loop... (Double tap to pause/play) 💜</p>
+          </div>
+          
+          <button id="btn-final-exit" class="glass-btn btn-secondary mt-2 hidden">Okay now really exit 😂💜</button>
+        </div>
+
+        <!-- Slide 3: Final goodbye screen -->
+        <div id="exit-goodbye-view" class="hidden">
+          <div class="goodbye-heart">✨💜✨</div>
+          <h2 class="gradient-text">Have the Happiest Birthday Ever!</h2>
+          <p class="exit-message">May your year be filled with laughter, love, success, and of course... ME! 😌💅</p>
+          <p class="signature">Forever your Bestie ❤️</p>
+          <button id="btn-restart" class="glass-btn btn-primary">Replay from Start 🔄</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  
+  <!-- Fullscreen Troll Overlay -->
+  <div id="troll-overlay" class="hidden">
+    <div class="troll-text-wrapper">
+      <div class="troll-line line-1">ADUTHU AVAMANA PADRAKU</div>
+      <div class="troll-line line-2">ENGA POLAAAM ERUMA 🤣</div>
+    </div>
+  </div>
+
+  <!-- Background Music Element -->
+  <audio id="bg-music" src="assets/audio.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
